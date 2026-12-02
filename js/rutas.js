@@ -155,6 +155,11 @@ async function eliminarRuta(ruta) {
 
 // ---------- Ruta de ejemplo (para probar la app) ----------
 async function cargarEjemplo() {
+    // Evita cargarla dos veces
+    if ([...rutas.values()].some((r) => r.nombre === 'Tula – Tepeji')) {
+        Swal.fire({ text: 'La ruta de ejemplo Tula – Tepeji ya está registrada.', icon: 'info', confirmButtonColor: '#1F5A9E' });
+        return;
+    }
     try {
         await guardarRuta({
             nombre: 'Tula – Tepeji',
