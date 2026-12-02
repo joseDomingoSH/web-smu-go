@@ -13,31 +13,55 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1">Unidades</h1>
-            <p class="text-muted small mb-0">Estado y asignación de las unidades de tu empresa. Datos de ejemplo.</p>
+            <p class="text-muted small mb-0">Unidades de tu empresa. Los choferes inician sus recorridos con una unidad en servicio.</p>
         </div>
-        <button class="btn btn-primary btn-sm btn-demo" data-accion="Registrar unidad"><i class="fa-solid fa-plus me-1"></i> Registrar unidad</button>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalUnidad"><i class="fa-solid fa-plus me-1"></i> Registrar unidad</button>
     </div>
     <div class="surface-card p-3 p-md-4">
         <div class="table-responsive">
             <table class="table align-middle">
-                <thead><tr class="text-muted small"><th>Nº económico</th><th>Tipo</th><th>Ruta</th><th>Chofer asignado</th><th>Estado</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
-                <tbody class="small">
-                    <tr>
-                        <td class="fw-bold text-primary">23935</td><td>Autobús</td><td>Tula – Tepeji</td><td>Emmanuel Ramírez</td>
-                        <td><span class="badge bg-success">En servicio</span></td>
-                        <td><button class="btn btn-light btn-sm btn-demo" data-accion="Editar unidad" aria-label="Editar unidad"><i class="fa-solid fa-pen"></i></button></td>
-                    </tr>
-                    <tr>
-                        <td class="fw-bold text-primary">23940</td><td>Autobús</td><td>Tula – Atitalaquia</td><td><span class="text-muted">Sin asignar</span></td>
-                        <td><span class="badge bg-warning text-dark">En mantenimiento</span></td>
-                        <td><button class="btn btn-light btn-sm btn-demo" data-accion="Editar unidad" aria-label="Editar unidad"><i class="fa-solid fa-pen"></i></button></td>
-                    </tr>
+                <thead><tr class="text-muted small"><th>Nº económico</th><th>Tipo</th><th>Estado</th><th><span class="visually-hidden">Cambiar estado</span></th></tr></thead>
+                <tbody class="small" id="tablaUnidades">
+                    <tr class="fila-info"><td colspan="4">Cargando…</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
+
+    <!-- MODAL: REGISTRAR UNIDAD -->
+    <div class="modal fade" id="modalUnidad" tabindex="-1" aria-labelledby="tituloUnidad" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5 fw-bold" id="tituloUnidad">Registrar unidad</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formUnidad" class="row g-3" novalidate>
+                        <div class="col-md-6">
+                            <label for="unidadCodigo" class="form-label small fw-semibold">Número económico</label>
+                            <input type="text" class="form-control" id="unidadCodigo" placeholder="23935" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="unidadTipo" class="form-label small fw-semibold">Tipo</label>
+                            <select class="form-select" id="unidadTipo">
+                                <option value="AUTOBUS">Autobús</option>
+                                <option value="MICROBUS">Microbús</option>
+                                <option value="VAN">Van</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100">Guardar unidad</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/main.js"></script>
+    <script type="module" src="js/unidades.js"></script>
 </body>
 </html>

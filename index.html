@@ -255,7 +255,7 @@
         </div>
     </footer>
 
-    <!-- MODAL DE REGISTRO DE EMPRESA (demo) -->
+    <!-- MODAL DE REGISTRO DE EMPRESA: crea la cuenta real en Firebase (js/empresa.js) -->
     <div class="modal fade" id="modalRegistro" tabindex="-1" aria-labelledby="tituloRegistro" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -264,8 +264,8 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="small text-muted">Durante la beta el registro es de demostración: no se crea una cuenta real ni se guarda la información.</p>
-                    <form id="formRegistroEmpresa" class="row g-3">
+                    <p class="small text-muted">Crea la cuenta de tu empresa para registrar rutas, unidades y choferes en el portal.</p>
+                    <form id="formRegistroEmpresa" class="row g-3" novalidate>
                         <div class="col-12">
                             <label for="razonSocial" class="form-label small fw-semibold">Razón social</label>
                             <input type="text" class="form-control" id="razonSocial" placeholder="Urbanos del Valle S.A. de C.V." required>
@@ -276,7 +276,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="correo" class="form-label small fw-semibold">Correo corporativo</label>
-                            <input type="email" class="form-control" id="correo" placeholder="operacion@empresa.mx" required>
+                            <input type="email" class="form-control" id="correo" autocomplete="email" placeholder="operacion@empresa.mx" required>
                         </div>
                         <div class="col-md-6">
                             <label for="telefono" class="form-label small fw-semibold">Teléfono</label>
@@ -286,8 +286,25 @@
                             <label for="flota" class="form-label small fw-semibold">Tamaño de flota</label>
                             <input type="number" class="form-control" id="flota" min="1" placeholder="24" required>
                         </div>
+                        <div class="col-md-6">
+                            <label for="passEmpresa" class="form-label small fw-semibold">Contraseña</label>
+                            <input type="password" class="form-control" id="passEmpresa" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="passEmpresa2" class="form-label small fw-semibold">Confirmar contraseña</label>
+                            <input type="password" class="form-control" id="passEmpresa2" autocomplete="new-password" required>
+                            <div class="invalid-feedback">Las contraseñas no coinciden.</div>
+                        </div>
                         <div class="col-12">
-                            <button type="submit" class="btn btn-primary w-100">Crear cuenta demo</button>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="aceptoEmpresa" required>
+                                <label class="form-check-label small" for="aceptoEmpresa">
+                                    Acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y el <a href="politica-privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a>.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100">Crear cuenta de empresa</button>
                         </div>
                     </form>
                 </div>
@@ -299,5 +316,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/main.js"></script>
+    <script type="module" src="js/empresa.js"></script>
 </body>
 </html>

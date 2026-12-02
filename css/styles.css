@@ -141,3 +141,9 @@ a .surface-card:hover,
     padding: 0 .25rem;
     font-weight: 600;
 }
+
+/* Panel: se oculta hasta confirmar que hay sesión de empresa (evita ver el panel un instante) */
+body.cargando-sesion .admin-layout { visibility: hidden; }
+
+/* Fila vacía o de carga en las tablas del panel */
+.fila-info td { color: #6c757d; text-align: center; padding: 1.5rem; }

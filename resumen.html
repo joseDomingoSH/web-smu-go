@@ -13,24 +13,24 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1">Resumen de operación</h1>
-            <p class="text-muted small mb-0">Estado de tu flota y tus rutas. Datos de ejemplo.</p>
+            <p class="text-muted small mb-0">Estado de tu flota y tus rutas en tiempo real.</p>
         </div>
-        <span class="badge bg-success px-3 py-2"><i class="fa-solid fa-circle me-1 small"></i> Servicio activo</span>
+        
     </div>
 
     <!-- MÉTRICAS -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3"><div class="surface-card p-3">
-            <p class="text-muted small mb-1">Unidades en ruta</p><p class="h2 fw-bold text-primary mb-0">18 / 24</p>
+            <p class="text-muted small mb-1">Unidades en ruta</p><p class="h2 fw-bold text-primary mb-0" id="metUnidades">–</p>
         </div></div>
         <div class="col-6 col-md-3"><div class="surface-card p-3">
-            <p class="text-muted small mb-1">Choferes activos</p><p class="h2 fw-bold text-success mb-0">16</p>
+            <p class="text-muted small mb-1">Choferes activos</p><p class="h2 fw-bold text-success mb-0" id="metChoferes">–</p>
         </div></div>
         <div class="col-6 col-md-3"><div class="surface-card p-3">
-            <p class="text-muted small mb-1">Reportes abiertos</p><p class="h2 fw-bold text-dark mb-0">7</p>
+            <p class="text-muted small mb-1">Reportes abiertos</p><p class="h2 fw-bold text-dark mb-0" id="metReportes">–</p>
         </div></div>
         <div class="col-6 col-md-3"><div class="surface-card p-3">
-            <p class="text-muted small mb-1">Solicitudes de recálculo</p><p class="h2 fw-bold text-dark mb-0">2</p>
+            <p class="text-muted small mb-1">Solicitudes de recálculo</p><p class="h2 fw-bold text-dark mb-0" id="metRecalculos">–</p>
         </div></div>
     </div>
 
@@ -40,14 +40,9 @@
                 <h2 class="h5 fw-bold mb-3">Estado de rutas</h2>
                 <div class="table-responsive">
                     <table class="table align-middle">
-                        <thead><tr class="text-muted small"><th>Ruta</th><th>Unidades</th><th>Paradas</th><th>Estado</th></tr></thead>
-                        <tbody class="small">
-                            <tr><td class="fw-semibold">Tula – Tepeji</td><td>8</td><td>5</td>
-                                <td><span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Tráfico intenso</span></td></tr>
-                            <tr><td class="fw-semibold">Tula – Atitalaquia</td><td>6</td><td>7</td>
-                                <td><span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">Normal</span></td></tr>
-                            <tr><td class="fw-semibold">Tepeji – Melchor Ocampo</td><td>4</td><td>6</td>
-                                <td><span class="badge bg-success-subtle text-success-emphasis border border-success-subtle">Normal</span></td></tr>
+                        <thead><tr class="text-muted small"><th>Ruta</th><th>Unidades en ruta</th><th>Paradas</th><th>Estado</th></tr></thead>
+                        <tbody class="small" id="tablaRutas">
+                            <tr class="fila-info"><td colspan="4">Cargando…</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -56,19 +51,8 @@
         <div class="col-lg-4">
             <div class="surface-card p-4 h-100">
                 <h2 class="h5 fw-bold mb-3">Reportes e incidencias</h2>
-                <ul class="list-unstyled small text-muted mb-0">
-                    <li class="mb-3 pb-2 border-bottom">
-                        <span class="fw-semibold text-dark d-block"><i class="fa-solid fa-triangle-exclamation text-danger me-1"></i> Riesgo crítico · Carretera Cruz Azul</span>
-                        <small>El chofer de la unidad 23935 solicitó una nueva ruta.</small>
-                    </li>
-                    <li class="mb-3 pb-2 border-bottom">
-                        <span class="fw-semibold text-dark d-block"><i class="fa-solid fa-clock text-warning me-1"></i> Retraso de la unidad · Jalpa</span>
-                        <small>Reporte de pasajero con foto y ubicación.</small>
-                    </li>
-                    <li>
-                        <span class="fw-semibold text-dark d-block"><i class="fa-solid fa-screwdriver-wrench text-primary me-1"></i> Unidad 23940 en mantenimiento</span>
-                        <small>Fuera de servicio desde las 09:30.</small>
-                    </li>
+                <ul class="list-unstyled small text-muted mb-0" id="listaReportes">
+                    <li>Cargando…</li>
                 </ul>
             </div>
         </div>
@@ -76,5 +60,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/main.js"></script>
+    <script type="module" src="js/resumen.js"></script>
 </body>
 </html>

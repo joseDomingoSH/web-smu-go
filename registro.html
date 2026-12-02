@@ -51,8 +51,7 @@
                             </div>
                             <h1 class="h3 fw-bold">Crear cuenta</h1>
                             <p class="text-muted small">Regístrate como pasajero o automovilista para usar la app SMU GO.</p>
-                            <p class="small mb-0"><span class="badge badge-proximamente">Demo</span> <span class="text-muted">En la beta las cuentas se crean desde la app; aquí no se guarda ningún dato.</span></p>
-                        </div>
+                                                    </div>
 
                         <form id="formRegistroUsuario" class="row g-3" novalidate>
                             <!-- Perfil -->
@@ -60,7 +59,7 @@
                                 <legend class="form-label small fw-semibold">¿Cómo usarás SMU GO?</legend>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <input type="radio" class="btn-check" name="rolUsuario" id="rolPasajero" value="Pasajero" checked>
+                                        <input type="radio" class="btn-check" name="rolUsuario" id="rolPasajero" value="PASAJERO" checked>
                                         <label class="btn btn-outline-primary w-100 py-3 h-100" for="rolPasajero">
                                             <i class="fa-solid fa-user d-block fs-4 mb-1"></i>
                                             <span class="fw-semibold d-block">Pasajero</span>
@@ -68,7 +67,7 @@
                                         </label>
                                     </div>
                                     <div class="col-6">
-                                        <input type="radio" class="btn-check" name="rolUsuario" id="rolAutomovilista" value="Automovilista">
+                                        <input type="radio" class="btn-check" name="rolUsuario" id="rolAutomovilista" value="AUTOMOVILISTA">
                                         <label class="btn btn-outline-primary w-100 py-3 h-100" for="rolAutomovilista">
                                             <i class="fa-solid fa-car-side d-block fs-4 mb-1"></i>
                                             <span class="fw-semibold d-block">Automovilista</span>
@@ -140,5 +139,6 @@
 
     <!-- Script de lógica -->
     <script src="js/main.js"></script>
+    <script type="module" src="js/registro.js"></script>
 </body>
 </html>
