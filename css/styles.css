@@ -51,9 +51,11 @@ body {
     background: linear-gradient(135deg, var(--smu-azul) 0%, var(--smu-azul-oscuro) 100%);
 }
 
+/* Logo de la barra: el archivo mide 120 px y se muestra a 40 px (nítido en pantallas de alta densidad) */
 .logo-marca {
     width: 40px;
     height: 40px;
+    object-fit: contain;
     border-radius: 50%;
     background: #fff;
 }
