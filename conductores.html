@@ -3,46 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choferes — SMU GO Empresas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    
 </head>
-<body class="bg-light p-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<body class="bg-light p-3 p-md-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h3 fw-bold mb-1">Gestión de Conductores</h1>
-            <p class="text-muted small mb-0">Administra expedientes, licencias y unidades asignadas.</p>
+            <h1 class="h3 fw-bold mb-1">Choferes</h1>
+            <p class="text-muted small mb-0">Los choferes no se registran en la app: tu empresa los da de alta aquí y reciben una invitación por correo.</p>
         </div>
-        <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i> Registrar Conductor</button>
+        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConductor"><i class="fa-solid fa-plus me-1"></i> Registrar chofer</button>
     </div>
-
-    <div class="surface-card p-4">
+    <div class="surface-card p-3 p-md-4">
         <div class="table-responsive">
             <table class="table align-middle">
-                <thead>
-                    <tr class="text-muted small">
-                        <th>Nombre</th>
-                        <th>Licencia</th>
-                        <th>Estatus</th>
-                        <th>Unidad Asignada</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody class="small">
+                <thead><tr class="text-muted small"><th>Nombre</th><th>Correo</th><th>Licencia</th><th>Unidad</th><th>Estado</th></tr></thead>
+                <tbody class="small" id="tablaConductores">
                     <tr>
-                        <td class="fw-semibold">Carlos Ramírez Pérez</td>
-                        <td>LIC-89210-B</td>
+                        <td class="fw-semibold">Emmanuel Ramírez</td><td>chofer@smugo.mx</td><td>LIC-89210-B</td><td>23935</td>
                         <td><span class="badge bg-success">Activo</span></td>
-                        <td>Unidad #102</td>
-                        <td><button class="btn btn-light btn-sm"><i class="fa-solid fa-pen"></i></button></td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
+    <!-- MODAL: REGISTRAR CHOFER (demo) -->
+    <div class="modal fade" id="modalConductor" tabindex="-1" aria-labelledby="tituloConductor" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5 fw-bold" id="tituloConductor">Registrar chofer</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted">El chofer recibirá un correo para crear su contraseña. Después inicia sesión en la app SMU GO y verá su ruta. <span class="badge badge-proximamente">Demo</span></p>
+                    <form id="formRegistroConductor" class="row g-3">
+                        <div class="col-12">
+                            <label for="nombreConductor" class="form-label small fw-semibold">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombreConductor" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="correoConductor" class="form-label small fw-semibold">Correo</label>
+                            <input type="email" class="form-control" id="correoConductor" placeholder="chofer@correo.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="licenciaConductor" class="form-label small fw-semibold">Licencia</label>
+                            <input type="text" class="form-control" id="licenciaConductor" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="unidadConductor" class="form-label small fw-semibold">Unidad asignada</label>
+                            <select class="form-select" id="unidadConductor">
+                                <option value="">Sin asignar</option>
+                                <option value="23935">23935 · Tula – Tepeji</option>
+                                <option value="23940">23940 · Tula – Atitalaquia</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100">Registrar y enviar invitación</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
