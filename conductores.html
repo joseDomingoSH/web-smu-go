@@ -13,16 +13,16 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1">Choferes</h1>
-            <p class="text-muted small mb-0">Los choferes no se registran en la app: tu empresa los da de alta aquí y reciben una invitación por correo.</p>
+            <p class="text-muted small mb-0">Da de alta a tus choferes y asígnales una ruta y una unidad. En la app solo pueden iniciar recorridos con lo que les asignes aquí.</p>
         </div>
         <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConductor"><i class="fa-solid fa-plus me-1"></i> Registrar chofer</button>
     </div>
     <div class="surface-card p-3 p-md-4">
         <div class="table-responsive">
             <table class="table align-middle">
-                <thead><tr class="text-muted small"><th>Nombre</th><th>Correo</th><th>Licencia</th><th>Estado</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
+                <thead><tr class="text-muted small"><th>Nombre</th><th>Correo</th><th>Ruta asignada</th><th>Unidad</th><th>Estado</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
                 <tbody class="small" id="tablaConductores">
-                    <tr class="fila-info"><td colspan="5">Cargando…</td></tr>
+                    <tr class="fila-info"><td colspan="6">Cargando…</td></tr>
                 </tbody>
             </table>
         </div>
@@ -50,6 +50,14 @@
                         <div class="col-md-6">
                             <label for="licenciaConductor" class="form-label small fw-semibold">Licencia</label>
                             <input type="text" class="form-control" id="licenciaConductor" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="rutaConductor" class="form-label small fw-semibold">Ruta (opcional)</label>
+                            <select class="form-select" id="rutaConductor"><option value="">Sin asignar</option></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="unidadConductor" class="form-label small fw-semibold">Unidad (opcional)</label>
+                            <select class="form-select" id="unidadConductor"><option value="">Sin asignar</option></select>
                         </div>
                         <div class="col-12">
                             <button type="submit" class="btn btn-primary w-100">Registrar y enviar invitación</button>
