@@ -17,7 +17,7 @@
         </div>
         <div class="d-flex gap-2">
             <button class="btn btn-outline-primary btn-sm" id="btnEjemplo"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Ruta de ejemplo</button>
-            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalRuta"><i class="fa-solid fa-plus me-1"></i> Nueva ruta</button>
+            <button class="btn btn-primary btn-sm" id="btnNuevaRuta"><i class="fa-solid fa-plus me-1"></i> Nueva ruta</button>
         </div>
     </div>
 
@@ -47,7 +47,7 @@
                             <label for="rutaParadas" class="form-label small fw-semibold">Paradas en orden (una por línea)</label>
                             <textarea class="form-control font-monospace small" id="rutaParadas" rows="6" required
                                 placeholder="Terminal Tula | 07:00 | 20.0548 | -99.3414&#10;Jalpa | 07:15 | 20.0230 | -99.3330&#10;Terminal Tepeji | 08:00"></textarea>
-                            <div class="form-text">Formato: <code>Nombre | hora | latitud | longitud</code>. La hora y las coordenadas son opcionales. La primera y la última son las terminales.</div>
+                            <div class="form-text">Formato: <code>Nombre | hora | latitud | longitud</code>. La hora y las coordenadas son opcionales. La primera y la última son las terminales. Para cambiar el horario edita las horas; para quitar una parada borra su línea.</div>
                         </div>
                         <div class="col-12">
                             <button type="submit" class="btn btn-primary w-100">Guardar ruta</button>

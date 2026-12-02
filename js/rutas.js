@@ -1,12 +1,13 @@
 /* Rutas de la empresa (rutas.html): lista en tiempo real, nueva ruta y ruta de ejemplo. */
 import { db, exigirEmpresa, escapar, mensajeError, nuevoIdNumerico } from './firebase.js';
 import {
-    collection, query, where, onSnapshot, doc, setDoc, getDocs, serverTimestamp
+    collection, query, where, onSnapshot, doc, setDoc, getDocs, updateDoc, deleteDoc, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const { perfil } = await exigirEmpresa();
 const idEmpresa = perfil.idEmpresa;
 const contenedor = document.querySelector('#listaRutas');
+const rutas = new Map(); // id -> datos, para editar
 
 // ---------- Lista ----------
 onSnapshot(query(collection(db, 'rutas'), where('idEmpresa', '==', idEmpresa)), (snap) => {
@@ -19,8 +20,9 @@ onSnapshot(query(collection(db, 'rutas'), where('idEmpresa', '==', idEmpresa)), 
         document.querySelector('#btnEjemploVacio').addEventListener('click', cargarEjemplo);
         return;
     }
-    contenedor.innerHTML = snap.docs.map((d) => {
-        const r = d.data();
+    rutas.clear();
+    snap.docs.forEach((d) => rutas.set(String(d.data().id ?? d.id), { ...d.data(), id: d.data().id ?? Number(d.id) }));
+    contenedor.innerHTML = [...rutas.values()].sort((a, b) => a.nombre.localeCompare(b.nombre)).map((r) => {
         const paradas = (r.paradas || []).slice().sort((a, b) => a.orden - b.orden);
         const horario = paradas.map((p) => `${escapar(p.nombre)}${p.hora ? ' ' + escapar(p.hora) : ''}`).join(' · ');
         return `
@@ -31,7 +33,11 @@ onSnapshot(query(collection(db, 'rutas'), where('idEmpresa', '==', idEmpresa)), 
                     <i class="fa-solid fa-flag-checkered me-1 text-primary"></i> <strong>Destino:</strong> ${escapar(r.destino)} · ${Number(r.distanciaKm) || 0} km
                 </p>
                 <div class="bg-light rounded p-2 mb-3 text-center small"><span class="text-muted">Paradas</span> <strong>${paradas.length}</strong></div>
-                <p class="small text-muted mb-0">${horario || 'Sin paradas'}</p>
+                <p class="small text-muted mb-3">${horario || 'Sin paradas'}</p>
+                <div class="d-flex justify-content-end gap-2">
+                    <button class="btn btn-light btn-sm btn-editar" data-id="${r.id}"><i class="fa-solid fa-pen me-1"></i> Editar ruta y horario</button>
+                    <button class="btn btn-outline-danger btn-sm btn-eliminar" data-id="${r.id}" aria-label="Eliminar ruta ${escapar(r.nombre)}"><i class="fa-solid fa-trash"></i></button>
+                </div>
             </div></div>`;
     }).join('');
 }, (error) => {
@@ -40,11 +46,13 @@ onSnapshot(query(collection(db, 'rutas'), where('idEmpresa', '==', idEmpresa)), 
 
 // ---------- Nueva ruta ----------
 /** Cada línea: Nombre | HH:mm | latitud | longitud (hora y coordenadas son opcionales). */
-function leerParadas(texto) {
+function leerParadas(texto, anteriores = []) {
+    const idPorNombre = new Map(anteriores.map((p) => [p.nombre.toLowerCase(), p.id]));
     return texto.split('\n').map((l) => l.trim()).filter(Boolean).map((linea, i, todas) => {
         const [nombre, hora, lat, lng] = linea.split('|').map((x) => (x || '').trim());
         return {
-            id: nuevoIdNumerico(),
+            // Si la parada ya existía se conserva su id (los recorridos pasados la siguen encontrando)
+            id: idPorNombre.get(nombre.toLowerCase()) ?? nuevoIdNumerico(),
             nombre,
             hora: /^\d{2}:\d{2}$/.test(hora) ? hora : null,
             lat: Number(lat) || 0,
@@ -61,29 +69,89 @@ async function guardarRuta(datos) {
 }
 
 const form = document.querySelector('#formRuta');
+const modal = () => bootstrap.Modal.getOrCreateInstance(document.querySelector('#modalRuta'));
+let editando = null; // ruta que se está editando, o null si es nueva
+
+/** Texto del cuadro de paradas a partir de una ruta guardada. */
+const paradasATexto = (paradas) => (paradas || []).slice().sort((a, b) => a.orden - b.orden)
+    .map((p) => [p.nombre, p.hora || '', p.lat || '', p.lng || ''].join(' | ').replace(/( \| )+$/, ''))
+    .join('\n');
+
+function abrirFormulario(ruta = null) {
+    editando = ruta;
+    form.reset();
+    form.classList.remove('was-validated');
+    document.querySelector('#tituloRuta').textContent = ruta ? 'Editar ruta y horario' : 'Nueva ruta';
+    if (ruta) {
+        document.querySelector('#rutaNombre').value = ruta.nombre;
+        document.querySelector('#rutaKm').value = ruta.distanciaKm || '';
+        document.querySelector('#rutaParadas').value = paradasATexto(ruta.paradas);
+    }
+    modal().show();
+}
+document.querySelector('#btnNuevaRuta').addEventListener('click', () => abrirFormulario());
+
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const paradas = leerParadas(document.querySelector('#rutaParadas').value);
+    const paradas = leerParadas(document.querySelector('#rutaParadas').value, editando?.paradas);
     if (!form.checkValidity() || paradas.length < 2) {
         form.classList.add('was-validated');
         if (paradas.length < 2) Swal.fire({ text: 'Escribe al menos dos paradas, una por línea.', icon: 'info', confirmButtonColor: '#1F5A9E' });
         return;
     }
+    const datos = {
+        nombre: document.querySelector('#rutaNombre').value.trim(),
+        origen: paradas[0].nombre,
+        destino: paradas[paradas.length - 1].nombre,
+        distanciaKm: Number(document.querySelector('#rutaKm').value) || 0,
+        paradas
+    };
     try {
-        await guardarRuta({
-            nombre: document.querySelector('#rutaNombre').value.trim(),
-            origen: paradas[0].nombre,
-            destino: paradas[paradas.length - 1].nombre,
-            distanciaKm: Number(document.querySelector('#rutaKm').value) || 0,
-            paradas
-        });
-        bootstrap.Modal.getInstance(document.querySelector('#modalRuta')).hide();
-        form.reset();
-        form.classList.remove('was-validated');
+        if (editando) {
+            await updateDoc(doc(db, 'rutas', String(editando.id)), { ...datos, idEmpresa });
+        } else {
+            await guardarRuta(datos);
+        }
+        modal().hide();
     } catch (error) {
         Swal.fire({ title: 'No se pudo guardar', text: mensajeError(error), icon: 'error', confirmButtonColor: '#1F5A9E' });
     }
 });
+
+// ---------- Editar y eliminar desde cada tarjeta ----------
+contenedor.addEventListener('click', async (e) => {
+    const editar = e.target.closest('.btn-editar');
+    if (editar) return abrirFormulario(rutas.get(editar.dataset.id));
+    const eliminar = e.target.closest('.btn-eliminar');
+    if (eliminar) await eliminarRuta(rutas.get(eliminar.dataset.id));
+});
+
+async function eliminarRuta(ruta) {
+    if (!ruta) return;
+    try {
+        // No se borra una ruta con recorridos en curso
+        const enCurso = await getDocs(query(collection(db, 'viajes'),
+            where('idEmpresa', '==', idEmpresa), where('estado', '==', 'EN_CURSO'), where('idRuta', '==', ruta.id)));
+        if (!enCurso.empty) {
+            Swal.fire({ text: 'Hay choferes haciendo un recorrido en esta ruta. Espera a que lo terminen para eliminarla.', icon: 'info', confirmButtonColor: '#1F5A9E' });
+            return;
+        }
+        const asignados = await getDocs(query(collection(db, 'usuarios'),
+            where('idEmpresa', '==', idEmpresa), where('rol', '==', 'CHOFER'), where('idRuta', '==', ruta.id)));
+        const aviso = asignados.empty ? '' : `<br><br>${asignados.size} chofer(es) la tienen asignada; se quedarán sin ruta.`;
+        const r = await Swal.fire({
+            title: `¿Eliminar "${escapar(ruta.nombre)}"?`,
+            html: `Se borrarán la ruta, sus paradas y su horario.${aviso}`,
+            icon: 'warning', showCancelButton: true,
+            confirmButtonText: 'Eliminar', cancelButtonText: 'Cancelar', confirmButtonColor: '#dc3545'
+        });
+        if (!r.isConfirmed) return;
+        await Promise.all(asignados.docs.map((d) => updateDoc(d.ref, { idRuta: null })));
+        await deleteDoc(doc(db, 'rutas', String(ruta.id)));
+    } catch (error) {
+        Swal.fire({ title: 'No se pudo eliminar', text: mensajeError(error), icon: 'error', confirmButtonColor: '#1F5A9E' });
+    }
+}
 
 // ---------- Ruta de ejemplo (para probar la app) ----------
 async function cargarEjemplo() {
