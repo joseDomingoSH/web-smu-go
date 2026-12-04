@@ -33,7 +33,11 @@ onSnapshot(query(collection(db, 'rutas'), where('idEmpresa', '==', idEmpresa)), 
                     <i class="fa-solid fa-flag-checkered me-1 text-primary"></i> <strong>Destino:</strong> ${escapar(r.destino)} · ${Number(r.distanciaKm) || 0} km
                 </p>
                 <div class="bg-light rounded p-2 mb-3 text-center small"><span class="text-muted">Paradas</span> <strong>${paradas.length}</strong></div>
-                <p class="small text-muted mb-3">${horario || 'Sin paradas'}</p>
+                <p class="small text-muted mb-2">${horario || 'Sin paradas'}</p>
+                <p class="small mb-3"><i class="fa-regular fa-clock me-1 text-primary"></i>
+                    ${(r.salidas || []).length
+                        ? `<strong>${r.salidas.length} salidas:</strong> ${escapar(r.salidas.join(', '))}`
+                        : '<span class="text-danger">Sin salidas registradas: los pasajeros no verán horarios.</span>'}</p>
                 <div class="d-flex justify-content-end gap-2">
                     <button class="btn btn-light btn-sm btn-editar" data-id="${r.id}"><i class="fa-solid fa-pen me-1"></i> Editar ruta y horario</button>
                     <button class="btn btn-outline-danger btn-sm btn-eliminar" data-id="${r.id}" aria-label="Eliminar ruta ${escapar(r.nombre)}"><i class="fa-solid fa-trash"></i></button>
@@ -43,6 +47,24 @@ onSnapshot(query(collection(db, 'rutas'), where('idEmpresa', '==', idEmpresa)), 
 }, (error) => {
     contenedor.innerHTML = `<div class="col-12"><div class="surface-card p-4 text-muted">${escapar(mensajeError(error))}</div></div>`;
 });
+
+// ---------- Salidas ----------
+/** "6:30, 07:00 7:30" -> ["06:30", "07:00", "07:30"] (sin repetidas y en orden). */
+function leerSalidas(texto) {
+    const horas = (texto.match(/\d{1,2}:\d{2}/g) || [])
+        .map((h) => h.padStart(5, '0'))
+        .filter((h) => Number(h.slice(0, 2)) < 24 && Number(h.slice(3)) < 60);
+    return [...new Set(horas)].sort();
+}
+/** Salidas cada [cada] minutos entre dos horas ("06:30", "11:00", 30). */
+function salidasCada(desde, hasta, cada) {
+    const aMin = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));
+    const lista = [];
+    for (let m = aMin(desde); m <= aMin(hasta); m += cada) {
+        lista.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
+    }
+    return lista;
+}
 
 // ---------- Nueva ruta ----------
 /** Cada línea: Nombre | HH:mm | latitud | longitud (hora y coordenadas son opcionales). */
@@ -86,6 +108,7 @@ function abrirFormulario(ruta = null) {
         document.querySelector('#rutaNombre').value = ruta.nombre;
         document.querySelector('#rutaKm').value = ruta.distanciaKm || '';
         document.querySelector('#rutaParadas').value = paradasATexto(ruta.paradas);
+        document.querySelector('#rutaSalidas').value = (ruta.salidas || []).join(', ');
     }
     modal().show();
 }
@@ -104,7 +127,8 @@ form.addEventListener('submit', async (e) => {
         origen: paradas[0].nombre,
         destino: paradas[paradas.length - 1].nombre,
         distanciaKm: Number(document.querySelector('#rutaKm').value) || 0,
-        paradas
+        paradas,
+        salidas: leerSalidas(document.querySelector('#rutaSalidas').value)
     };
     try {
         if (editando) {
@@ -166,6 +190,7 @@ async function cargarEjemplo() {
             origen: 'Terminal Tula',
             destino: 'Terminal Tepeji',
             distanciaKm: 19,
+            salidas: salidasCada('06:30', '11:00', 30),
             paradas: leerParadas([
                 'Terminal Tula | 07:00 | 20.0548 | -99.3414',
                 'Jalpa | 07:15 | 20.0230 | -99.3330',
